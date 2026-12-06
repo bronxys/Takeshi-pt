@@ -270,8 +270,6 @@ Runtime and dependency snapshot is in the root `package.json`
 Project-level scripts:
 
 - `npm start`
-- `npm test`
-- `npm run test:all`
 
 ## BAILEYS_INTEGRATION
 
@@ -357,4 +355,4 @@ This keeps support and agent workflows selective instead of forcing every answer
 
 ## DOESN'T RUNS
 
-Do not run `npm test` or `npm start` in this repository.
+Do not run `npm start` in this repository.

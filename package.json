@@ -5,9 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node ./src/index.js",
-    "test": "node ./src/test.js",
-    "test:all": "node --experimental-test-module-mocks --test --test-concurrency=1"
+    "start": "node ./src/index.js"
   },
   "engines": {
     "node": ">=26.0.0"

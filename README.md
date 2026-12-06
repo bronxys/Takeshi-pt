@@ -3,7 +3,6 @@
 ![Takeshi Bot](./assets/images/takeshi-bot.png)
 
 [![Version](https://img.shields.io/badge/Vers%C3%A3o-9.0.0-blue)](https://github.com/guiireal/takeshi-bot)
-[![Tests](https://github.com/guiireal/takeshi-bot-private/actions/workflows/test.yml/badge.svg)](https://github.com/guiireal/takeshi-bot-private/actions/workflows/test.yml)
 
 > Base para bots de WhatsApp multifuncional com diversos comandos prontos.
 
@@ -40,11 +39,10 @@
 13. [Custom Middleware - Personalize o bot sem modificar arquivos principais](#custom-middleware---personalize-o-bot-sem-modificar-arquivos-principais)
 14. [Estrutura de pastas](#estrutura-de-pastas)
 15. [Atualizar o bot](#atualizar-o-bot)
-16. [Testes](#testes)
-17. [Erros comuns](#erros-comuns)
-18. [Inscreva-se no canal](#inscreva-se-no-canal)
-19. [Contribuindo com o projeto](#contribuindo-com-o-projeto)
-20. [Licença](#licença)
+16. [Erros comuns](#erros-comuns)
+17. [Inscreva-se no canal](#inscreva-se-no-canal)
+18. [Contribuindo com o projeto](#contribuindo-com-o-projeto)
+19. [Licença](#licença)
 
 ## 🌐 Acesse o Takeshi Bot em outros idiomas
 
@@ -1057,7 +1055,6 @@ export async function customMiddleware({ type, commonFunctions }) {
 
 ## Estrutura de pastas
 
-- 📁 .github ➔ _workflows de CI/CD e arquivo para o agente do copilot_
 - 📁 assets ➔ _arquivos de mídia_
   - 📁 auth ➔ _arquivos da conexão do bot_
   - 📁 images ➔ _arquivos de imagem_
@@ -1079,7 +1076,6 @@ export async function customMiddleware({ type, commonFunctions }) {
   - 📁 errors ➔ _classes de erros usadas nos comandos_
   - 📁 middlewares ➔ _interceptadores de requisições_
   - 📁 services ➔ _serviços diversos_
-  - 📁 test ➔ _testes_
   - 📁 utils ➔ _utilitários_
   - 📝 config.js ➔ _arquivo de configurações do bot_
   - 📝 connection.js ➔ _script de conexão do bot com a Baileys_
@@ -1087,7 +1083,6 @@ export async function customMiddleware({ type, commonFunctions }) {
   - 📝 loader.js ➔ _script de carga de funções_
   - 📝 menu.js ➔ _menu do bot_
   - 📝 messages.js ➔ _mensagens utilitárias (ex.: limpar chat); boas-vindas/saída ficam em database/config.json via legendabv e legendasaiu_
-  - 📝 test.js ➔ _script de testes_
 - 📝 .gitignore ➔ _arquivo para não subir certas pastas no GitHub_
 - 📝 ⚡-cases-estao-aqui.js ➔ _easter egg_
 - 📝 AGENTS.md ➔ _arquivo de instruções para IA's_
@@ -1104,10 +1099,6 @@ export async function customMiddleware({ type, commonFunctions }) {
 ## Atualizar o bot
 
 Execute `bash update.sh`
-
-## Testes
-
-Execute `npm run test:all`
 
 ## Erros comuns
 
