@@ -58,8 +58,10 @@
  * Substitua a imagem "takeshi-bot.png" por outra de sua preferência!
  * Só não esqueça de manter o nome "takeshi-bot.png"
  *
- * Ou se preferir, digite <prefixo>set-menu-image mencionando
- * imagem que deseja definir como foto do menu.
+ * O menu também sorteia um GIF em "assets/videos/takeshi-bot.mp4".
+ * Substitua esse arquivo ou use os comandos:
+ * - <prefixo>set-menu-image (responda a uma imagem)
+ * - <prefixo>set-menu-gif (responda a um GIF ou MP4)
  *
  * ---------------- 🚀 IMPORTANTE 🚀 ----------------
  *
@@ -72,16 +74,15 @@
  * Não modifique nada abaixo, a não ser que saiba o que está fazendo!
  */
 import { connect } from "./connection.js";
-import { load } from "./loader.js";
 import { badMacHandler } from "./utils/badMacHandler.js";
 import {
   bannerLog,
   errorLog,
   infoLog,
   installConsoleNoiseFilter,
-  successLog,
   warningLog,
 } from "./utils/logger.js";
+import { runFirstInstallSetup } from "./utils/setup.js";
 
 installConsoleNoiseFilter();
 
@@ -119,21 +120,19 @@ async function startBot() {
     const stats = badMacHandler.getStats();
     if (stats.errorCount > 0) {
       warningLog(
-        `BadMacHandler stats: ${stats.errorCount}/${stats.maxRetries} erros`
+        `BadMacHandler stats: ${stats.errorCount}/${stats.maxRetries} erros`,
       );
     }
 
-    const socket = await connect();
+    await runFirstInstallSetup();
 
-    load(socket);
-
-    successLog("✅ Bot iniciado com sucesso!");
+    await connect();
 
     setInterval(() => {
       const currentStats = badMacHandler.getStats();
       if (currentStats.errorCount > 0) {
         warningLog(
-          `BadMacHandler stats: ${currentStats.errorCount}/${currentStats.maxRetries} erros`
+          `BadMacHandler stats: ${currentStats.errorCount}/${currentStats.maxRetries} erros`,
         );
       }
     }, 300_000);

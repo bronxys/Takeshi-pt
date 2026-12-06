@@ -1,4 +1,10 @@
-.vscode
-assets/auth/baileys
+node_modules/
+
 assets/temp/
 assets/temp/wa-logs.txt
+
+assets/auth/**
+!assets/auth/.gitkeep
+
+assets/sonik/*.lock
+bin/
