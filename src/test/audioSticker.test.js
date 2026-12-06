@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { proto } from "zapo-js";
+import { proto } from "baileys";
 import { createSocketAdapter } from "../services/wa.js";
 
 function createClientSpy() {
