@@ -19,9 +19,11 @@ export class WebSocketClient extends AbstractSocketClient {
         return this.socket?.readyState === WebSocket.CONNECTING;
     }
     connect() {
-        if (this.socket) {
+        if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
             return;
         }
+        // a previous connection that already closed: stop forwarding its events
+        this.socket?.removeAllListeners();
         this.socket = new WebSocket(this.url, {
             origin: DEFAULT_ORIGIN,
             headers: this.config.options?.headers,
@@ -30,13 +32,20 @@ export class WebSocketClient extends AbstractSocketClient {
             agent: this.config.agent
         });
         this.socket.setMaxListeners(0);
-        const events = ['close', 'error', 'upgrade', 'message', 'open', 'ping', 'pong', 'unexpected-response'];
+        // 'unexpected-response' is deliberately not forwarded: ws only aborts the handshake
+        // (and emits 'error' + 'close') when nothing listens to it, so re-emitting it would
+        // leave a non-101 upgrade stuck in CONNECTING forever
+        const events = ['close', 'error', 'upgrade', 'message', 'open', 'ping', 'pong'];
         for (const event of events) {
             this.socket?.on(event, (...args) => this.emit(event, ...args));
         }
     }
     async close() {
         if (!this.socket) {
+            return;
+        }
+        if (this.socket.readyState === WebSocket.CLOSED) {
+            this.socket = null;
             return;
         }
         const closePromise = new Promise(resolve => {
@@ -51,4 +60,3 @@ export class WebSocketClient extends AbstractSocketClient {
         return Boolean(this.socket);
     }
 }
-//# sourceMappingURL=websocket.js.map
